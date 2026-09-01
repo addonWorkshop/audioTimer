@@ -23,10 +23,7 @@ class Timer:
 
     @property
     def repeat_limit_reached(self):
-        return (
-            self.config.repeat_limit > 0
-            and self.config.repeat_count == self.config.repeat_limit
-        )
+        return self.config.repeat_limit > 0 and self.config.repeat_count == self.config.repeat_limit
 
     @property
     def should_be_removed(self):
@@ -106,10 +103,7 @@ class Timer:
         self._reset_round()
 
     def _finish(self, timestamp):
-        if not (
-            self.config.state is TimerState.ACTIVE
-            and timestamp >= self.config.finish_time
-        ):
+        if not (self.config.state is TimerState.ACTIVE and timestamp >= self.config.finish_time):
             return
         self.config.repeat_count += 1
         if self.repeat_limit_reached:
@@ -129,9 +123,7 @@ class Timer:
             # but we should notify about timer round explicitly.
             self._notify_once(timestamp)
             self.config.recurrent_notification_repeat_count_after_input = 1
-            self.config.recurrent_notification_last_input_timestamp = (
-                self.manager.last_input_timestamp
-            )
+            self.config.recurrent_notification_last_input_timestamp = self.manager.last_input_timestamp
             if new_state is TimerState.DISABLED:
                 new_state = TimerState.PENDING
             if not self.recurrent_notification_active:
@@ -163,20 +155,13 @@ class Timer:
             and timestamp >= self.config.recurrent_notification_time
         ):
             return
-        if (
-            self.manager.last_input_timestamp
-            > self.config.recurrent_notification_last_input_timestamp
-        ):
+        if self.manager.last_input_timestamp > self.config.recurrent_notification_last_input_timestamp:
             self.config.recurrent_notification_repeat_count_after_input = 0
-            self.config.recurrent_notification_last_input_timestamp = (
-                self.manager.last_input_timestamp
-            )
+            self.config.recurrent_notification_last_input_timestamp = self.manager.last_input_timestamp
         if self.config.recurrent_notification_repeat_limit_after_input == 0 or (
             self.config.recurrent_notification_repeat_count_after_input
             < self.config.recurrent_notification_repeat_limit_after_input
         ):
             self._notify()
         self.config.recurrent_notification_repeat_count_after_input += 1
-        self.config.recurrent_notification_time = (
-            timestamp + self.config.recurrent_notification_interval
-        )
+        self.config.recurrent_notification_time = timestamp + self.config.recurrent_notification_interval

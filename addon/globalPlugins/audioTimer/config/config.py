@@ -24,8 +24,7 @@ def load_config(config_path: Path):
 def handle_raw_config(config_path: Path, config: dict):
     if config["schema_version"] > INITIAL_CONFIG["schema_version"]:
         raise ValueError(
-            "Unsupported schema version, current schema version "
-            f"({config['schema_version']}) is unknown"
+            f"Unsupported schema version, current schema version ({config['schema_version']}) is unknown"
         )
     if config["schema_version"] < INITIAL_CONFIG["schema_version"]:
         for i in range(config["schema_version"], INITIAL_CONFIG["schema_version"]):

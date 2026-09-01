@@ -30,9 +30,7 @@ class MainDialog(wx.Dialog):
         self.add_btn = self.button_sizer.addItem(wx.Button(self, label=_("Add")))
         self.add_btn.Bind(wx.EVT_BUTTON, self.on_add_btn)
         self.main_sizer.addItem(self.button_sizer)
-        self.close_btn = self.button_sizer.addItem(
-            wx.Button(self, id=wx.ID_CLOSE, label=_("Close"))
-        )
+        self.close_btn = self.button_sizer.addItem(wx.Button(self, id=wx.ID_CLOSE, label=_("Close")))
         self.close_btn.Bind(wx.EVT_BUTTON, self.on_close_btn)
         self.main_sizer.sizer.Fit(self)
         self.SetSizer(self.main_sizer.sizer)
@@ -77,9 +75,7 @@ class MainDialog(wx.Dialog):
             return ", ".join(components)
         repeat_limit_component = None
         if timer.config.repeat_limit > 0:
-            repeat_limit_component = (
-                f"({timer.config.repeat_count} / {timer.config.repeat_limit})"
-            )
+            repeat_limit_component = f"({timer.config.repeat_count} / {timer.config.repeat_limit})"
         if timer.config.state is TimerState.ACTIVE:
             time_left = format_time(int(timer.config.finish_time - time.time()))
             active_components = [
@@ -88,17 +84,10 @@ class MainDialog(wx.Dialog):
             ]
             components.append(" ".join(active_components))
         else:  # Pending
-            if (
-                timer.config.restart_policy is RestartPolicy.ON_USER_ACTION
-                and not timer.repeat_limit_reached
-            ):
+            if timer.config.restart_policy is RestartPolicy.ON_USER_ACTION and not timer.repeat_limit_reached:
                 pending_components = [
                     _("pending"),
-                    *(
-                        []
-                        if repeat_limit_component is None
-                        else [repeat_limit_component]
-                    ),
+                    *([] if repeat_limit_component is None else [repeat_limit_component]),
                 ]
                 components.append(" ".join(pending_components))
         if timer.recurrent_notification_active:
@@ -116,8 +105,7 @@ class MainDialog(wx.Dialog):
             timer_id = self.timer_list.GetItemData(i)
             current_timers[timer_id] = i
         manager_timers: dict[int, tuple[int, Timer]] = {
-            timer.config.id: (i, timer)
-            for i, timer in enumerate(self.timer_manager.timers)
+            timer.config.id: (i, timer) for i, timer in enumerate(self.timer_manager.timers)
         }
         # Delete timers that no longer exist in the manager.
         # Indexes in the current_timers are ordered in ascending order,
@@ -131,24 +119,18 @@ class MainDialog(wx.Dialog):
             ui_index = current_timers.get(timer_id)
             if ui_index is None:
                 # New timer
-                self.timer_list.InsertItem(
-                    manager_timer_index, self._get_timer_label(timer)
-                )
+                self.timer_list.InsertItem(manager_timer_index, self._get_timer_label(timer))
                 self.timer_list.SetItemData(manager_timer_index, timer_id)
             else:
                 # Existing timer, set new text for it in any case,
                 # and update actual id if order is changed.
-                self.timer_list.SetItemText(
-                    manager_timer_index, self._get_timer_label(timer)
-                )
+                self.timer_list.SetItemText(manager_timer_index, self._get_timer_label(timer))
                 if manager_timer_index != ui_index:
                     self.timer_list.SetItemData(manager_timer_index, timer_id)
             current_timers[timer_id] = manager_timer_index
         # It seems that Select and Focus not raises exception,
         # so potential out of bounds is not a problem.
-        if select_first or (
-            initial_item_count == 0 and self.timer_list.GetItemCount() > 0
-        ):
+        if select_first or (initial_item_count == 0 and self.timer_list.GetItemCount() > 0):
             self.timer_list.Focus(0)
             self.timer_list.Select(0)
             return
@@ -157,9 +139,7 @@ class MainDialog(wx.Dialog):
             return
         if selected_timer_id not in current_timers:
             # Previously selected timer was removed, so select the nearest.
-            new_selection_index = min(
-                selected_index, self.timer_list.GetItemCount() - 1
-            )
+            new_selection_index = min(selected_index, self.timer_list.GetItemCount() - 1)
         else:
             new_selection_index = current_timers[selected_timer_id]
         self.timer_list.Select(new_selection_index)

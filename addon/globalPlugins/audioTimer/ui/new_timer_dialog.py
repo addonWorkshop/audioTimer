@@ -16,44 +16,28 @@ class NewTimerDialog(wx.Dialog):
         super().__init__(parent, title=_("New Timer"))
         self.timer_manager = timer_manager
         self.main_sizer = BoxSizerHelper(self, wx.VERTICAL)
-        self.hours_field = self.main_sizer.addLabeledControl(
-            _("Hours"), wx.SpinCtrl, min=0, max=MAX_SIZE
-        )
-        self.minutes_field = self.main_sizer.addLabeledControl(
-            _("Minutes"), wx.SpinCtrl, min=0, max=59
-        )
-        self.seconds_field = self.main_sizer.addLabeledControl(
-            _("Seconds"), wx.SpinCtrl, min=0, max=59
-        )
+        self.hours_field = self.main_sizer.addLabeledControl(_("Hours"), wx.SpinCtrl, min=0, max=MAX_SIZE)
+        self.minutes_field = self.main_sizer.addLabeledControl(_("Minutes"), wx.SpinCtrl, min=0, max=59)
+        self.seconds_field = self.main_sizer.addLabeledControl(_("Seconds"), wx.SpinCtrl, min=0, max=59)
         self.repeat_limit_field = self.main_sizer.addLabeledControl(
             _("Repeat limit (0 unlimited)"), wx.SpinCtrl, min=0, max=MAX_SIZE
         )
         self.repeat_limit_field.Bind(wx.EVT_SPINCTRL, self.on_repeat_limit_changed)
-        self.notification_type_choice = self.main_sizer.addLabeledControl(
-            _("Notify"), wx.Choice
-        )
+        self.notification_type_choice = self.main_sizer.addLabeledControl(_("Notify"), wx.Choice)
         self.notification_type_choice.Append(_("Once"), NotificationType.ONETIME)
-        self.notification_type_choice.Append(
-            _("Recurrently"), NotificationType.RECURRENT
-        )
+        self.notification_type_choice.Append(_("Recurrently"), NotificationType.RECURRENT)
         self.notification_type_choice.SetSelection(0)
-        self.notification_type_choice.Bind(
-            wx.EVT_CHOICE, self.on_notification_type_changed
-        )
+        self.notification_type_choice.Bind(wx.EVT_CHOICE, self.on_notification_type_changed)
         self.recurrent_notification_interval_field = self.main_sizer.addLabeledControl(
             _("Recurrent notification interval (in seconds)"), wx.SpinCtrl, min=1
         )
-        self.recurrent_notification_limit_after_input_field = (
-            self.main_sizer.addLabeledControl(
-                _("Recurrent notification limit after keyboard input (0 unlimited)"),
-                wx.SpinCtrl,
-                min=0,
-                max=MAX_SIZE,
-            )
+        self.recurrent_notification_limit_after_input_field = self.main_sizer.addLabeledControl(
+            _("Recurrent notification limit after keyboard input (0 unlimited)"),
+            wx.SpinCtrl,
+            min=0,
+            max=MAX_SIZE,
         )
-        self.restart_policy_choice = self.main_sizer.addLabeledControl(
-            _("Restart"), wx.Choice
-        )
+        self.restart_policy_choice = self.main_sizer.addLabeledControl(_("Restart"), wx.Choice)
         self.restart_policy_choice.Append(_("Immediately"), RestartPolicy.IMMEDIATE)
         self.restart_policy_choice.Append(_("Manually"), RestartPolicy.ON_USER_ACTION)
         self.restart_policy_choice.SetSelection(0)
@@ -70,11 +54,7 @@ class NewTimerDialog(wx.Dialog):
 
     def refresh(self):
         repeat_limit = self.repeat_limit_field.GetValue()
-        (
-            self.restart_policy_choice.Hide()
-            if repeat_limit == 1
-            else self.restart_policy_choice.Show()
-        )
+        (self.restart_policy_choice.Hide() if repeat_limit == 1 else self.restart_policy_choice.Show())
         (
             self.remove_after_last_repeat_cb.Hide()
             if repeat_limit == 0
@@ -127,9 +107,7 @@ class NewTimerDialog(wx.Dialog):
             if notification_type == NotificationType.RECURRENT
             else 0
         )
-        restart_policy = self.restart_policy_choice.GetClientData(
-            self.restart_policy_choice.GetSelection()
-        )
+        restart_policy = self.restart_policy_choice.GetClientData(self.restart_policy_choice.GetSelection())
         new_timer = TimerSchema(
             name=self.timer_manager.generate_timer_name(),
             interval=interval,

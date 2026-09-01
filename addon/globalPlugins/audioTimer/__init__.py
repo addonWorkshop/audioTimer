@@ -55,11 +55,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     def script_show_dialog(self, gesture):
         MainDialog.show_main_dialog(self.timer_manager)
 
-    @script(
-        description=_(
-            "Get information about next nearest timer, press twice to restart / disable"
-        )
-    )
+    @script(description=_("Get information about next nearest timer, press twice to restart / disable"))
     def script_get_next_timer_info(self, gesture):
         if getLastScriptRepeatCount() > 0 and self._last_nearest_timer is not None:
             self.do_action_with_nearest_timer()
@@ -72,10 +68,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 if timer.waiting_for_user_action or timer.recurrent_notification_active:
                     nearest_timer = timer
                     nearest_important_timer_found = True
-                elif (
-                    nearest_timer is None
-                    or timer.config.finish_time < nearest_timer.config.finish_time
-                ):
+                elif nearest_timer is None or timer.config.finish_time < nearest_timer.config.finish_time:
                     nearest_timer = timer
             timer_counter += 1
             if nearest_important_timer_found and timer_counter > 1:
@@ -103,9 +96,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             timer.start_next_round()
             next_round_component = [_("Next round started")]
             if timer.config.repeat_limit > 0:
-                repeat_count_info = (
-                    f"{timer.config.repeat_count} / {timer.config.repeat_limit}"
-                )
+                repeat_count_info = f"{timer.config.repeat_count} / {timer.config.repeat_limit}"
                 next_round_component.append(f"({repeat_count_info})")
             components.append(" ".join(next_round_component))
         elif timer.recurrent_notification_active:
