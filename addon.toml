@@ -13,7 +13,7 @@ summary = "Audio Timer"
 # Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 description = "Plays a sound at regular intervals. Recurrent / oneshot timers, multiple timers with different settings..."
 
-version = "0.10.0"
+version = "0.11.0"
 author = "Danstiv <danstiv@yandex.ru>"
 url = "https://github.com/addonWorkshop/audioTimer"
 # Documentation file name
