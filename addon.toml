@@ -1,0 +1,46 @@
+# Configuration for this NVDA add-on, migrated from buildVars.py.
+#
+# The comment directly above a translatable string is that string's note to
+# translators, and is carried into the generated .pot file.
+
+[addon]
+# add-on Name/identifier, internal for NVDA
+name = "audioTimer"
+# Add-on summary, usually the user visible name of the addon.
+summary = "Audio Timer"
+
+# Add-on description
+# Translators: Long description to be shown for this add-on on add-on information from add-ons manager
+description = "Plays a sound at regular intervals. Recurrent / oneshot timers, multiple timers with different settings..."
+
+version = "0.10.0"
+author = "Danstiv <danstiv@yandex.ru>"
+url = "https://github.com/addonWorkshop/audioTimer"
+# Documentation file name
+docFileName = "readme.html"
+# Minimum NVDA version supported (e.g. "2018.3.0", minor version is optional)
+minimumNVDAVersion = "2024.1"
+# Last NVDA version supported/tested (e.g. "2018.4.0", ideally more recent than minimum version)
+lastTestedNVDAVersion = "2026.2"
+# Add-on update channel (default is None, denoting stable releases,
+# and for development releases, use "dev".)
+# Do not change unless you know what you are doing!
+updateChannel = "dev"
+
+[build]
+# The Python files that make up this add-on, scanned for translatable strings.
+pythonSources = ["addon/globalPlugins/**/*.py"]
+
+# Files inside the `addon` directory to leave out of the built add-on.
+excludedFiles = []
+
+[l10n]
+# The language this add-on is written in.
+baseLanguage = "en"
+
+# Extra files to scan for translatable strings.
+extraSources = []
+
+[docs]
+# Python-Markdown extensions used when rendering documentation.
+markdownExtensions = []
