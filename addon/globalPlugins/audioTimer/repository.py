@@ -1,5 +1,4 @@
 import dataclasses
-import json
 from pathlib import Path
 
 from .config.config import load_config, save_config

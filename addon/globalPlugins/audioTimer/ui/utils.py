@@ -7,7 +7,7 @@ def show_dialog(dialog_class, *args, _scheduled=False, **kwargs):
     if not _scheduled:
         wx.CallAfter(show_dialog, dialog_class, *args, _scheduled=True, **kwargs)
         return
-    dialog = _dialogs.get(dialog_class, None)
+    dialog = _dialogs.get(dialog_class)
     if dialog is not None:
         dialog.Raise()
         return

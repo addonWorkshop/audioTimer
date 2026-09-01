@@ -128,7 +128,7 @@ class MainDialog(wx.Dialog):
                 current_timers.pop(timer_id)
         # Now timer list in the ui is a subset of manager_timers.
         for timer_id, (manager_timer_index, timer) in manager_timers.items():
-            ui_index = current_timers.get(timer_id, None)
+            ui_index = current_timers.get(timer_id)
             if ui_index is None:
                 # New timer
                 self.timer_list.InsertItem(

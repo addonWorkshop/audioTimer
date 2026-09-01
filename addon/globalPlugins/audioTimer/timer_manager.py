@@ -147,7 +147,7 @@ class TimerManager:
                 log.exception("Exception in update callback:")
 
     def generate_timer_name(self):
-        names = set(t.config.name for t in self.timers)
+        names = {t.config.name for t in self.timers}
         n = 1
         while True:
             name = self.TIMER_NAME_TEMPLATE.format(n=n)
