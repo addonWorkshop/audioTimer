@@ -1,3 +1,4 @@
+import annotationlib
 from dataclasses import dataclass
 from enum import Enum
 from inspect import isclass
@@ -27,7 +28,7 @@ class TimerSchema:
     def __post_init__(self):
         # Enum attributes converted to values (strings) after initialization,
         # so we need to convert them back to the actual enums.
-        for attr_name, attr_type in self.__annotations__.items():
+        for attr_name, attr_type in annotationlib.get_annotations(self.__class__).items():
             # Unions are not classes, so we need to check if it's a class
             if isclass(attr_type) and issubclass(attr_type, Enum):
                 setattr(self, attr_name, attr_type(getattr(self, attr_name)))
