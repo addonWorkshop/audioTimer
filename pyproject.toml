@@ -2,7 +2,7 @@
 name = "audioTimer-dev"
 version = "0.0.0"
 description = "Development environment for the audioTimer NVDA add-on"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = [
     "nvda-addon-kit",
 ]

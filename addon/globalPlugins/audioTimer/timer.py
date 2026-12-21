@@ -13,7 +13,7 @@ DEFAULT_NOTIFICATION_SOUND = Path(__file__).parent / "sound.wav"
 
 
 class Timer:
-    def __init__(self, config: TimerSchema, manager: "TimerManager"):
+    def __init__(self, config: TimerSchema, manager: TimerManager):
         self.config = config
         self.manager = manager
 
